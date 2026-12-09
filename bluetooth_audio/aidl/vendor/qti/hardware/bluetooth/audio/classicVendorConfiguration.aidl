@@ -38,6 +38,13 @@ import vendor.qti.hardware.bluetooth.audio.VendorCodecType;
 import vendor.qti.hardware.bluetooth.audio.AptxAdaptiveR4SampleRate;
 import vendor.qti.hardware.bluetooth.audio.AptxAdaptiveR4ChannelMode;
 import vendor.qti.hardware.bluetooth.audio.AptxAdaptiveR4_TTP;
+import vendor.qti.hardware.bluetooth.audio.LhdcChannelMode;
+import vendor.qti.hardware.bluetooth.audio.LhdcChannelSplitMode;
+import vendor.qti.hardware.bluetooth.audio.LhdcMaxTargetBitrate;
+import vendor.qti.hardware.bluetooth.audio.LhdcMinTargetBitrate;
+import vendor.qti.hardware.bluetooth.audio.LhdcMode;
+import vendor.qti.hardware.bluetooth.audio.LhdcQualityIndex;
+import vendor.qti.hardware.bluetooth.audio.LhdcVersion;
 
 @VintfStability
 parcelable classicVendorConfiguration {
@@ -51,8 +58,30 @@ parcelable classicVendorConfiguration {
       byte[] decoder_capability;
       int decoder_capability_len;
   }
+
+  parcelable LhdcConfiguration {
+      int sampleRateHz;
+      LhdcChannelMode channelMode;
+      LhdcQualityIndex qualityIndex;
+      byte bitsPerSample;
+      LhdcVersion version;
+      LhdcMode mode;
+      LhdcMaxTargetBitrate maxTargetBitrate;
+      LhdcMinTargetBitrate minTargetBitrate;
+      LhdcChannelSplitMode channelSplitMode;
+      boolean llacEnable;
+      boolean losslessEnable;
+      boolean jasEnable;
+      boolean xmsaEnable;
+  }
+
+  parcelable MihcConfiguration {}
+
   VendorCodecType vendorCodecType;
   union CodecSpecific {
     AptxAdaptiveR4Configuration aptxAdaptiveR4Config;
+    @nullable LhdcConfiguration lhdcConfig;
+    @nullable MihcConfiguration mihcConfig;
   }
+  CodecSpecific config;
 }

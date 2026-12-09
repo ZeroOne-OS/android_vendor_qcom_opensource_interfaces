@@ -37,7 +37,9 @@ package vendor.qti.hardware.bluetooth.audio;
 @VintfStability
 @Backing(type="int")
 enum VendorCodecType {
-    LC3Q,
-    APTX_ADAPTIVE_R3,
-    APTX_ADAPTIVE_R4
+    LC3Q = 0,
+    APTX_ADAPTIVE_R3 = 1,
+    APTX_ADAPTIVE_R4 = 2,
+    LHDC = 3,
+    MIHC = 4,
 }

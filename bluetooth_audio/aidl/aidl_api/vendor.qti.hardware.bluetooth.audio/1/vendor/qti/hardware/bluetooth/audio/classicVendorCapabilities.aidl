@@ -61,7 +61,27 @@ parcelable classicVendorCapabilities {
     byte[] decoder_capability;
     int decoder_capability_len;
   }
+  parcelable LhdcCapabilities {
+    int[] sampleRateHz;
+    vendor.qti.hardware.bluetooth.audio.LhdcChannelMode[] channelMode;
+    vendor.qti.hardware.bluetooth.audio.LhdcQualityIndex[] qualityIndex;
+    byte[] bitsPerSample;
+    vendor.qti.hardware.bluetooth.audio.LhdcVersion[] version;
+    vendor.qti.hardware.bluetooth.audio.LhdcMode[] mode;
+    vendor.qti.hardware.bluetooth.audio.LhdcMaxTargetBitrate[] maxTargetBitrate;
+    vendor.qti.hardware.bluetooth.audio.LhdcMinTargetBitrate[] minTargetBitrate;
+    vendor.qti.hardware.bluetooth.audio.LhdcChannelSplitMode[] channelSplitMode;
+    boolean llacEnable;
+    boolean losslessEnable;
+    boolean jasEnable;
+    boolean xmsaEnable;
+  }
+  parcelable MihcCapabilities {
+  }
   union CodecSpecific {
     vendor.qti.hardware.bluetooth.audio.classicVendorCapabilities.AptxAdaptiveR4Capabilities aptxAdaptiveR4Cap;
+    @nullable vendor.qti.hardware.bluetooth.audio.classicVendorCapabilities.LhdcCapabilities lhdcCapabilities;
+    @nullable vendor.qti.hardware.bluetooth.audio.classicVendorCapabilities.MihcCapabilities mihcCapabilities;
   }
+  vendor.qti.hardware.bluetooth.audio.classicVendorCapabilities.CodecSpecific capabilities;
 }
